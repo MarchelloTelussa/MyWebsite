@@ -1,29 +1,38 @@
 * {
     box-sizing: border-box; /*Mengatur ukuran box model*/
+    margin: 0;
+    padding: 0;
+    font-family: 'Google Sans', sans-serif; /*Mengatur font*/
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
-
     background-color: #F3F2ED; /*Mengatur warna background*/
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
 
+header {
+    width: 100%;
+    height: 60px;
+    background-color: #222;
+    color: white;
+    align-items: center;
+    
+    
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 30px;
+    a { color: white; text-decoration: none;}
+    a:hover {color: red;}
 }
 
 nav {
     display: flex;
-    justify-content: center;
     align-items: center;
     gap: 30px;
-
-    width: 100%;
-    height: 60px;
-    background-color: #222;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
 }
 
 main {
@@ -36,49 +45,54 @@ main {
 }
 
 .container {
-    width: 700px;
-    height: 400px;
-
+    width: 55%;
+    height: 50%;
     display: flex;
-
     border-radius: 20px;
     overflow: hidden;
+    about {
+        background-color: red;
+        text-align: center;
+    }
 }
 
 .login {
     width: 50%;
     background: white;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    row-gap: calc(5px);
+    input {
+        width: 80%;
+        height: 35px;
+        margin: 5px 0;
+        padding: 20px;
+        border: none;
+        border-radius: 5px;
+        background: #eee;
+    }
 }
 
-.login input {
-    width: 80%;
-    height: 35px;
-
-    margin: 5px 0;
-    padding: 10px;
-
+.button-red {
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 2% 10%; 
     border: none;
-    border-radius: 5px;
-
-    background: #eee;
-}
-
-.login button {
-    width: 110px;
-    height: 35px;
-
-    margin-top: 15px;
-
-    border: none;
-    border-radius: 5px;
-
-    background: red;
     color: white;
+    background-color: red;
+
+}
+
+.button-white {
+    display: inline-block;
+    text-decoration: none; /* Removes the default link underline */
+    padding: 2% 10%; 
+    color: white;
+    border-radius: 8px;
+    border: white 2px solid;
 }
 
 .about {
@@ -90,17 +104,11 @@ main {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    row-gap: calc(10px);
 }
 
 .about button {
-    width: 110px;
-    height: 35px;
 
-    border: 2px solid white;
-    border-radius: 5px;
-
-    background: transparent;
-    color: white;
 }
 
 .about .pr {
