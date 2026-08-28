@@ -6,11 +6,13 @@
 }
 
 body {
-    min-height: 100vh;
     background-color: #F3F2ED; /*Mengatur warna background*/
     -webkit-user-select: none;
     -ms-user-select: none;
     user-select: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 header {
@@ -29,90 +31,112 @@ header {
     a:hover {color: red;}
 }
 
+main {
+    width: 100%;
+    height: calc(100vh - 60px);
+    display: flex;
+
+}
+main.bg-one {
+    background-image: url('/images/landing-bg.png');
+    background-size: cover; 
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 400px;"
+}
+
+main.bg-two {
+    background-image: url('/images/about-bg.png');
+    background-size: cover; 
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+footer {
+
+}
+
 nav {
     display: flex;
     align-items: center;
     gap: 30px;
 }
 
-main {
+.center {
     display: flex;
-    justify-content: center;
     align-items: center;
-
-    width: 100%;
-    height: calc(100vh - 60px);
+    justify-content: center;
 }
 
-.container {
+.landing {
     width: 55%;
     height: 50%;
     display: flex;
     border-radius: 20px;
     overflow: hidden;
-    about {
-        background-color: red;
-        text-align: center;
-    }
-}
-
-.login {
-    width: 50%;
-    background: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    row-gap: calc(5px);
-    input {
-        width: 80%;
-        height: 35px;
-        margin: 5px 0;
+    opacity: 0.5; /* Makes the div 50% transparent */
+    transition: opacity 0.3s ease; 
+    .l_about {
+        width: 50%;
+        background: red;
+        color: white;
         padding: 20px;
-        border: none;
-        border-radius: 5px;
-        background: #eee;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        row-gap: calc(5px);
+    }
+    .login {
+        width: 50%;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        row-gap: calc(25px);
+        padding: 12px;
     }
 }
 
-.button-red {
-    display: inline-block;
-    text-decoration: none;
-    border-radius: 8px;
-    padding: 2% 10%; 
-    border: none;
-    color: white;
-    background-color: red;
-
+.landing:hover ,.landing:focus-within {
+    opacity: 1;
 }
 
-.button-white {
-    display: inline-block;
-    text-decoration: none; /* Removes the default link underline */
-    padding: 2% 10%; 
-    color: white;
-    border-radius: 8px;
-    border: white 2px solid;
+.l_about.pr {
+    width: 100%;
+    height: inherit;
+    text-align: center;
+    overflow: scroll;
 }
 
-.about {
+.column {
     width: 50%;
-    background: red;
-    color: white;
+    flex: 1;
+}
 
+.input-group {
+    width: 80%;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    row-gap: calc(10px);
 }
 
-.about button {
-
+input {
+    width: 100%;
+    height: 35px;
+    margin: 5px 0;
+    padding: 20px;
+    border: none;
+    border-radius: 5px;
+    background: #eee;
 }
 
-.about .pr {
-    width: 80%;
-    height: 38%;
-    text-align: center;
-}
+
+.bttn {display: inline-block;text-decoration: none;padding: 2% 10%;border-radius: 8px;color: white;}
+.bttn.white {border: white 2px solid;}
+.bttn.white:hover {color: red; background-color: white;}
+.bttn.red {background-color: red;border: 2px solid transparent;padding: 2.5% 12%;}
+.bttn.red:hover {background-color: white; border: red 2px solid; color: red;}
