@@ -4,19 +4,22 @@
     gap: 15px;
 }
 
+.bgpic {
+    background-image: url('/images/about-bg.png');
+    background-size: cover; 
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 400px;"
+}
+
 main {
     display: flex;
     flex-direction: column;
     flex: 1;
 }
 
-.faust {
-    width: 100%;
-    height: 300px;
-    align-items: center;
-    display: flex;
-    flex-direction: row;
-    overflow: hidden;
+header nav:hover {
+    
 }
 
 
