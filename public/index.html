@@ -4,40 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marchello Portofolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         :root {
-            --cream: rgb(246, 220, 172);
-            --cyan: rgb(2, 131, 147);
-            --darkblue: rgb(1, 32, 78);
+            --dwhite: rgb(237, 242, 244);
+            --dblack: rgb(43, 45, 66);
+            --dgrey: rgb(141, 153, 174);
+            --dred:rgb(217, 4, 41);
+            --dred2: rgb(231, 84, 102); 
+
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            display: flex;
-            background-color: var(--cream);
-            display: flex;
-            flex-direction: column;
-        }
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            background-color: var(--darkblue);
-            padding: 15%;
-            text-decoration: none;
-            color: whitesmoke;
-        }
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {display: flex; flex-direction: column; min-height: 100vh; font-family: Arial, sans-serif;overflow-y: auto; overflow-behavior: none;}
+        
+        header {padding: 1.5rem; background-color: var(--dblack); color: white; position: sticky; top: 0; z-index: 999;}
+        header nav ul {display: flex; justify-content: space-around; list-style: none;}
+        header nav ul li a {color: white; text-decoration: none; font-weight: bold;}
+        header nav ul li a:hover {text-decoration: underline; font-size: 1.1rem;}
+        
+        main {flex: 1; padding: 1.8rem;background-color: var(--dwhite);}
+        main .home {display: flex; flex-direction: column; justify-content: space-around;}
+        main .home .first {display: flex; flex-direction: row; justify-content: space-around; height: 25rem; width: 100%;padding: 2rem; background-color: var(--dred);}
+        main .home .second {display: flex; flex-direction: row; justify-content: space-around; height: 25rem; width: 100%;padding: 2rem; background-color: var(--dgrey);}
+        main .home .third {display: flex; flex-direction: row; justify-content: space-around; height: 25rem; width: 100%;padding: 2rem; background-color: var(--dblack);}
+
+
     </style>
 </head>
 <body>
-    <nav>
-        <a href="#">HOME</a>
-        <a href="#">WORK</a>
-    </nav>
-    <div class="home">
-    </div>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about"> About Me</a></li>
+                <li><a href="#services">Portofolio</a></li>
+                <li><a href="#contact">Social</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div id="home" class="home">
+            <div class="first">
+                <div>
+                    <h1>Selamat Datang di Portofolio Saya</h1>
+                    <p>Ini adalah bagian dari halaman beranda.</p>
+                </div>
+                <div>
+                    <h1>Selamat Datang di Portofolio Saya</h1>
+                    <p>Ini adalah bagian dari halaman beranda.</p>
+                </div>
+            </div>
+            <div class="second">
+                <div>
+                    <h1>Selamat Datang di Portofolio Saya</h1>
+                    <p>Ini adalah bagian dari halaman beranda.</p>
+                </div>
+                <div>
+                    <h1>Selamat Datang di Portofolio Saya</h1>
+                    <p>Ini adalah bagian dari halaman beranda.</p>
+                </div>
+            </div>
+            <div class="third">
+                <div>
+                    <h1>Selamat Datang di Portofolio Saya</h1>
+                    <p>Ini adalah bagian dari halaman beranda.</p>
+                </div>
+                <div>
+                    <h1>Selamat Datang di Portofolio Saya</h1>
+                    <p>Ini adalah bagian dari halaman beranda.</p>
+                </div>
+            </div>
+        </div>
+        <div>
+
+        </div>
+        <div>
+
+        </div>
+    </main>
+    <footer>
+
+    </footer>
 </body>
 </html>
