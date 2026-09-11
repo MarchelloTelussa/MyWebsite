@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marchello Portofolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
     <style>
         :root {
             --dwhite: rgb(237, 242, 244);
@@ -22,68 +23,156 @@
         header nav ul li a {color: white; text-decoration: none; font-weight: bold;}
         header nav ul li a:hover {text-decoration: underline; font-size: 1.1rem;}
         
-        main {flex: 1; padding: 1.8rem;background-color: var(--dwhite);}
-        main .home {display: flex; flex-direction: column; justify-content: space-around;}
-        main .home .first {display: flex; flex-direction: row; justify-content: space-around; height: 25rem; width: 100%;padding: 2rem; background-color: var(--dred);}
-        main .home .second {display: flex; flex-direction: row; justify-content: space-around; height: 25rem; width: 100%;padding: 2rem; background-color: var(--dgrey);}
-        main .home .third {display: flex; flex-direction: row; justify-content: space-around; height: 25rem; width: 100%;padding: 2rem; background-color: var(--dblack);}
+        main {display: flex; flex: 1; padding: 1.8rem;background-color: var(--dwhite);}
+        .page {display: none;}
+        .page.active {display: flex; flex: 1; animation: fadeIn 0.5s ease-in-out;}
+        .page.active.home {flex-direction: row;
+        
+        }
+        .page.active.about {flex-direction: row;
+        
+        }
+        .page.active.porto {flex-direction: column; flex: 1;}
+        .page.active.porto .portos-slide {display: flex;padding: 5rem; width: 100%; height: 80vh; background-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0) 100%), url('/res/img/example.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; }
+        .portos-slide-content {display: flex; flex-direction: column;flex: 1;justify-content: end; max-width: 600px;color: white;font-family: Arial, sans-serif; }
+        .title { font-size: 4rem; margin: 0 0 1rem 0; }
+        .description { font-size: 1.2rem; line-height: 1.5; margin-bottom: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Extra legibility */ }
+        .action-buttons { display: flex; gap: 1rem; }
+        button { padding: 0.8rem 2rem; font-size: 1.2rem; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; }
+        .info-btn { background-color: rgba(109, 109, 110, 0.7); /* Netflix gray transparent */ color: white; }
+        .page.active.porto .portos-grid {display: flex; flex-direction: row; flex: 1; flex-grow: 1; justify-content: space-around; background-color: var(--dred); padding: 1rem; gap: 10px; flex-wrap: wrap; padding-top: 10rem;}
+        .page.active.porto .portos-grid .box{color: white; background-color: var(--dblack); aspect-ratio: 2 / 1; flex: 0 1 calc((80% / 3) - (32px / 4)); box-sizing: border-box;}
+        
+        .page.active.social {flex-direction: row;
+        
+        }
 
+
+        .error {text-align: center; color: var(--dred); font-size: 2rem; margin-top: 5rem;}
+
+         @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
     </style>
 </head>
 <body>
     <header>
-        <nav>
+        <nav id="navi">
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about"> About Me</a></li>
-                <li><a href="#services">Portofolio</a></li>
-                <li><a href="#contact">Social</a></li>
+                <li><a href="/home" class="nav-link">Home</a></li>
+                <li><a href="/about" class="nav-link">About Me</a></li>
+                <li><a href="/services" class="nav-link">Portfolio</a></li>
+                <li><a href="/contact" class="nav-link">Social</a></li>
             </ul>
         </nav>
     </header>
-    <main>
-        <div id="home" class="home">
-            <div class="first">
-                <div>
-                    <h1>Selamat Datang di Portofolio Saya</h1>
-                    <p>Ini adalah bagian dari halaman beranda.</p>
-                </div>
-                <div>
-                    <h1>Selamat Datang di Portofolio Saya</h1>
-                    <p>Ini adalah bagian dari halaman beranda.</p>
+    <main id="main">
+        <div id="error" class="page error">
+            <h1>404 - Page Not Found</h1>
+            <p>The page you are looking for does not exist.</p>
+        </div>
+        <div id="home" class="page active">
+            <h1>Home</h1>
+            <p>This is the home page.</p>
+        </div>
+
+        <div id="about" class="page">
+            <h1>About</h1>
+            <p>This is the about page.</p>
+        </div>
+
+        <div id="porto" class="page porto">
+            <div class="portos-slide">
+                <div class="portos-slide-content">
+                    <h1 class="title">Project saya</h1>
+                    <p class="description">Berikut adalah project-projet yang saya ikuti dalam beberapa bidang Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quaerat amet, omnis dignissimos neque ipsam quam ea eos aut sequi labore facere voluptatum exercitationem error odit quibusdam aliquam assumenda voluptas animi.</p>
+                    <div class="action-buttons">
+                        <button class="info-btn">ⓘ More Info</button>
+                    </div>
                 </div>
             </div>
-            <div class="second">
-                <div>
-                    <h1>Selamat Datang di Portofolio Saya</h1>
-                    <p>Ini adalah bagian dari halaman beranda.</p>
+            <div class="portos-grid">
+                <div class="box">
+                    <p>buch of grids</p>
                 </div>
-                <div>
-                    <h1>Selamat Datang di Portofolio Saya</h1>
-                    <p>Ini adalah bagian dari halaman beranda.</p>
+                <div class="box">
+                    <p>buch of grids</p>
                 </div>
-            </div>
-            <div class="third">
-                <div>
-                    <h1>Selamat Datang di Portofolio Saya</h1>
-                    <p>Ini adalah bagian dari halaman beranda.</p>
+                <div class="box">
+                    <p>buch of grids</p>
                 </div>
-                <div>
-                    <h1>Selamat Datang di Portofolio Saya</h1>
-                    <p>Ini adalah bagian dari halaman beranda.</p>
+                <div class="box">
+                    <p>buch of grids</p>
+                </div>
+                <div class="box">
+                    <p>buch of grids</p>
+                </div>
+                <div class="box">
+                    <p>buch of grids</p>
+                </div>
+                <div class="box">
+                    <p>buch of grids</p>
+                </div>
+                <div class="box">
+                    <p>buch of grids</p>
+                </div>
+                <div class="box">
+                    <p>buch of grids</p>
                 </div>
             </div>
         </div>
-        <div>
 
-        </div>
-        <div>
-
+        <div id="social" class="page">
+            <h1>Social</h1>
+            <p>This is the social page.</p>
         </div>
     </main>
     <footer>
 
     </footer>
+
+    <script>
+        function switchPage() {
+
+            const routes = {
+                "/": "porto",
+                "/home": "home",
+                "/about": "about",
+                "/portofolio": "porto",
+                "/contact": "social"
+            };
+
+            const handlelocation = () => {
+                const path = window.location.pathname;
+                const page = routes[path] || "porto";
+                document.querySelectorAll(".page").forEach(element => {
+                    element.classList.remove("active");
+                });
+
+                const target = document.getElementById(page);
+                if (target) {
+                    target.classList.add("active");
+                }
+            };
+
+            const route = (event) => {
+                event.preventDefault();
+                window.history.pushState( {}, "", event.currentTarget.href );
+                handlelocation();
+            };
+
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.addEventListener("click", route);
+            });
+
+            window.addEventListener("popstate", handlelocation);
+
+            handlelocation();
+        }
+
+        switchPage();
+        </script>
 </body>
 </html>
